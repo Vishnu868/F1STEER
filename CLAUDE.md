@@ -51,6 +51,11 @@ game's elevation and reports "runs as administrator" on the dashboard and in the
 on the PC by unticking *Run as administrator* for the game. Other truck functions and ATS
 are untested.
 
+1:1 steering (owner's request, from VSteer's public docs, untested): ETS2 *Controller
+subtype = Wheel* with the Xbox pad, steering/pedal deadzones 0 %, *Steering animation
+range* = phone lock-to-lock (Truck preset 540° each way = 1080°). Gamepad subtype applies
+speed-sensitive steering. Do not add vJoy (extra kernel driver) for this. Verify in ETS2.
+
 How the key path works (`engine.py` `compute_output` → `tick` → `keys.py` `KeySender.apply`):
 truck bits 18-31 → `cfg.truck_keys` → scan-code `SendInput`, only while the foreground
 process is `eurotrucks2.exe` / `amtrucks.exe` (`truck_keys_only_in_game`).

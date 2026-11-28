@@ -125,11 +125,28 @@ default keys only moves the key to another slot. If a slot shows something odd l
 
 ## 4. In-game settings worth changing
 
-*Options → Controls*
-* **Steering sensitivity** (gamepad, default 0.40): leave it at 0.40 to start and change it
-  only if the truck feels twitchy or lazy. The number of turns is set on the phone, not here.
-* **Steering non-linearity**: 0.00 (linear). The phone's own *Response curve* does this job.
-* **Force feedback**: has no effect; the phone has no motor. Leave or untick.
+*Options → Controls*: settings for **1:1 steering** (the game's wheel turns exactly as
+much as the phone, and stops when the phone stops)
+
+> **Not tested yet.** These come from how ETS2 treats a gamepad versus a wheel; check them
+> on your PC and report back.
+
+* **Controller subtype → Wheel** (not *Gamepad, joystick*). This is the important one. As a
+  gamepad, ETS2 slows the steering down and limits it with speed, made for a thumbstick;
+  that feels like lag and like the phone's turn not matching the truck's. As a wheel, the
+  phone's angle goes to the truck directly. The phone is still the same Xbox controller.
+  If the steering stops working after the switch, set *Steering axis* again to the left
+  stick X axis (Bind helper → *steer_left* → Send in 3 s).
+* **Steering axis deadzone → 0 %** (the default was 16 %: the first ~85° of a 3-turn phone
+  wheel did nothing). Same for **Acceleration** and **Brake axis deadzone → 0 %**.
+* **Steering non-linearity → 0.00** (linear).
+* **Steering animation range → 1080°** = the phone's Truck preset (540° each way). Then a
+  90° turn of the phone is a 90° turn of the wheel in the cab. If you keep the game at
+  900°, set both *Full lock* sliders on the phone to **450°** instead. The two must match.
+* **Force feedback**: no effect, the phone has no motor. Leave or untick.
+
+On the phone: Truck preset (dead zone 0 %, light smoothing). Smoothing above ~20 % adds a
+little delay; 0-10 % is the most direct.
 
 *Options → Gameplay*
 * **Automatic engine and electricity start**: ticked (default), so the truck starts when you
