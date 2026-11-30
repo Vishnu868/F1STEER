@@ -1,8 +1,10 @@
 package com.diyf1wheel.ui
 
 import android.app.Activity
+import android.content.pm.ActivityInfo
 import android.os.Build
 import android.os.Bundle
+import android.view.Surface
 import android.view.View
 import android.view.WindowInsets
 import android.view.WindowInsetsController
@@ -47,6 +49,21 @@ class DriveActivity : Activity() {
         engine.acquire()
         view.reloadSettings()
         engine.setDriving(true)
+        view.post { lockToCurrentSide() }
+    }
+
+    /**
+     * The manifest's sensorLandscape picks whichever landscape side the phone is held in, but
+     * it ignores Android's rotation lock and would flip the screen 180° in the middle of a
+     * multi-turn steer. Once the screen is up, lock it to the side it is on.
+     */
+    @Suppress("DEPRECATION")
+    private fun lockToCurrentSide() {
+        val rotation = (if (Build.VERSION.SDK_INT >= 30) display else windowManager.defaultDisplay)
+            ?.rotation ?: return
+        requestedOrientation = if (rotation == Surface.ROTATION_270)
+            ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE
+        else ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
     }
 
     override fun onPause() {
